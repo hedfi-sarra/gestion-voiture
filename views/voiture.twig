@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Voitures</title>
+    <!-- 1. Import mte3 el Library Socket.io (Side Client) -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .voiture-card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .alert { color: green; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>🚗 Liste des Voitures</h1>
+    
+    <!-- Message de notification (Socket.io) -->
+    <div id="notification" class="alert">Une nouvelle voiture vient d'être ajoutée !</div>
+
+    <div id="voiture-list">
+        {# 2. Boucle Twig bech n-affichiw el krahb elli jeyin mel Controller #}
+        {% for v in voitures %}
+            <div class="voiture-card">
+                <strong>Marque:</strong> {{ v.marque }} <br>
+                <strong>Modèle:</strong> {{ v.modele }} <br>
+                <strong>Prix:</strong> {{ v.prix }} DT
+            </div>
+        {% else %}
+            <p>Aucune voiture dans la base de données.</p>
+        {% endfor %}
+    </div>
+
+    <hr>
+
+    {# 3. JavaScript west el HTML (Client Side) #}
+    <script>
+        // Initialisation de Socket.io
+        const socket = io();
+
+        // Nestannaw el msg "msg" elli b3athneh mel app.js (socket.emit)
+        socket.on('msg', (data) => {
+            console.log("Server dit: " + data);
+        });
+
+        // Nestannaw el notification mte3 el ajout (io.emit)
+        socket.on('notification', (message) => {
+            const alertBox = document.getElementById('notification');
+            alertBox.innerText = message;
+            alertBox.style.display = 'block';
+
+            // Na3mlou refresh lel page ba3d 3 secondes bech tchouf el karhba ejjdida
+            setTimeout(() => {
+                location.reload();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

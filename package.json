@@ -1,0 +1,22 @@
+{
+  "name": "gestionvoiture",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.3.3",
+    "nodemon": "^3.1.14",
+    "socket.io": "^4.8.3",
+    "twig": "^3.0.0",
+    "yup": "^1.7.1"
+  }
+}
